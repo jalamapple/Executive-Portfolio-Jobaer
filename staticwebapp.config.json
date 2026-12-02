@@ -1,0 +1,30 @@
+{
+  "routes": [
+    {
+      "route": "/resume",
+      "rewrite": "/resume.html"
+    },
+    {
+      "route": "/resume/",
+      "rewrite": "/resume.html"
+    }
+  ],
+  "navigationFallback": {
+    "rewrite": "/index.html",
+    "exclude": [
+      "/resume.html",
+      "/css/*",
+      "/js/*",
+      "/images/*",
+      "/downloads/*",
+      "/*.{ico,png,jpg,jpeg,webp,svg,css,js,zip,pdf,mp4,json,txt}"
+    ]
+  },
+  "mimeTypes": {
+    ".css": "text/css",
+    ".js": "application/javascript",
+    ".zip": "application/zip",
+    ".webp": "image/webp",
+    ".svg": "image/svg+xml"
+  }
+}
