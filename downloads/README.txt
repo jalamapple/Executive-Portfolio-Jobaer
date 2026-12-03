@@ -9,6 +9,9 @@ filenames (case-sensitive on Linux App Service):
 4. Windows-SysAdmin-Toolbox-v1.4.0.zip
 5. MRTG-by-Jobaer-v1.0.0.zip
 6. Speed-Monitoring-DU-by-Jobaer-v1.0.0.zip
+7. Inventory-Management-by-Jobaer-v1.0.0.zip
+
+After replacing a package, update its sha256, size and usage text in js/data.js.
 
 Once pushed to GitHub, Azure App Service will deploy them automatically and
 every "Download Free" button on www.jobaeralam.com will download the .zip file.

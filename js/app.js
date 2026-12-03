@@ -48,19 +48,25 @@
     document.body.removeChild(ta);
   }
 
+  var lastFocused = null;
+
   function openModal(id) {
     var m = document.getElementById(id);
     if (!m) return;
+    if (!document.querySelector('.modal-backdrop.open')) lastFocused = document.activeElement;
     m.classList.add('open');
     document.body.style.overflow = 'hidden';
+    var closeBtn = m.querySelector('.js-close-modal');
+    if (closeBtn) closeBtn.focus({ preventScroll: true });
   }
 
   function closeModal(id) {
     var m = document.getElementById(id);
-    if (!m) return;
+    if (!m || !m.classList.contains('open')) return;
     m.classList.remove('open');
     if (!document.querySelector('.modal-backdrop.open')) {
       document.body.style.overflow = '';
+      if (lastFocused && lastFocused.focus) lastFocused.focus({ preventScroll: true });
     }
   }
 
@@ -304,8 +310,8 @@
       });
     }
 
-    var validSections = ['top', 'expertise', 'experience', 'case-studies', 'tools', 'learning', 'hire-me', 'about', 'faq', 'contact'];
-    var menuSections = ['expertise', 'experience', 'case-studies', 'tools', 'learning', 'hire-me', 'about', 'faq', 'contact'];
+    var validSections = ['top', 'expertise', 'experience', 'case-studies', 'hire-me', 'tools', 'learning', 'about', 'faq', 'contact'];
+    var menuSections = ['expertise', 'experience', 'case-studies', 'hire-me', 'tools', 'learning', 'about', 'faq', 'contact'];
     var navLinks = document.querySelectorAll('.nav-desktop a.js-nav-link, .mobile-nav-list a.js-nav-link');
     var activeSection = 'top';
     var manualLockUntil = 0;
@@ -377,7 +383,7 @@
       } else {
         for (var k = 0; k < menuSections.length; k++) {
           var secEl = document.getElementById(menuSections[k]);
-          if (secEl && secEl.offsetTop <= scrollPos) current = menuSections[k];
+          if (secEl && !secEl.hidden && secEl.offsetTop <= scrollPos) current = menuSections[k];
         }
       }
 
@@ -407,6 +413,17 @@
   }
 
   function initSharePointLearningLinks() {
+    function setHidden(selector, hidden) {
+      var nodes = document.querySelectorAll(selector);
+      for (var n = 0; n < nodes.length; n++) nodes[n].hidden = hidden;
+    }
+    if (DATA.SHOW_LEARNING_SECTION === false) setHidden('#learning, [data-section="learning"]', true);
+    if (DATA.LEARNING_ACCESS_OPEN) {
+      setHidden('.js-learning-open', false);
+      setHidden('.js-learning-request, .learning-signin', true);
+      var status = document.getElementById('learning-status');
+      if (status) status.textContent = 'Free access';
+    }
     var links = DATA.SHAREPOINT_LEARNING_LINKS || {};
     var cards = document.querySelectorAll('[data-sharepoint-topic]');
     for (var i = 0; i < cards.length; i++) {
@@ -513,8 +530,12 @@
         if (!tab) return;
         var filter = tab.getAttribute('data-case-filter');
         var allTabs = tabs.querySelectorAll('.filter-tab');
-        for (var i = 0; i < allTabs.length; i++) allTabs[i].classList.remove('active');
+        for (var i = 0; i < allTabs.length; i++) {
+          allTabs[i].classList.remove('active');
+          allTabs[i].setAttribute('aria-pressed', 'false');
+        }
         tab.classList.add('active');
+        tab.setAttribute('aria-pressed', 'true');
 
         var cards = grid.querySelectorAll('.case-card');
         for (var j = 0; j < cards.length; j++) {
@@ -555,7 +576,7 @@
         var typeSel = document.getElementById('contact-type');
         var msgBox = document.getElementById('contact-details');
         if (typeSel) {
-          typeSel.value = 'Microsoft 365, Cloud & Security Consulting';
+          typeSel.value = 'Microsoft 365 & Security Consulting';
           typeSel.dispatchEvent(new Event('change'));
         }
         if (msgBox) {
@@ -624,7 +645,7 @@
           return;
         }
         if (err && String(err.message || '').indexOf('HTTP_') === 0) {
-          showToast('File not uploaded yet: add ' + rawUrl + ' to your GitHub repo.');
+          showToast('Sorry, this download is temporarily unavailable. Please contact hello@jobaeralam.com.');
           return;
         }
         openSaveLocationFallbackModal(resolvedUrl, fileName);
@@ -805,9 +826,16 @@
     }
 
     var resizeTimer = null;
+    var lastLimit = getVisibleRowLimit();
     window.addEventListener('resize', function () {
       clearTimeout(resizeTimer);
-      resizeTimer = setTimeout(function () { renderTools(activeFilter); }, 150);
+      resizeTimer = setTimeout(function () {
+        // Mobile browsers fire resize while scrolling; only rebuild when the column count changes.
+        var limit = getVisibleRowLimit();
+        if (limit === lastLimit) return;
+        lastLimit = limit;
+        renderTools(activeFilter);
+      }, 150);
     });
 
     if (tabsWrap) {
@@ -815,8 +843,12 @@
         var tab = e.target.closest('.filter-tab');
         if (!tab) return;
         var all = tabsWrap.querySelectorAll('.filter-tab');
-        for (var i = 0; i < all.length; i++) all[i].classList.remove('active');
+        for (var i = 0; i < all.length; i++) {
+          all[i].classList.remove('active');
+          all[i].setAttribute('aria-pressed', 'false');
+        }
         tab.classList.add('active');
+        tab.setAttribute('aria-pressed', 'true');
         if (dropdownToggle && dropdownPanel) {
           dropdownToggle.setAttribute('aria-expanded', 'false');
           dropdownPanel.hidden = true;
@@ -965,8 +997,16 @@
         var item = list[i];
         var b = document.createElement('button');
         b.type = 'button';
-        b.className = 'prompt-chip' + (item.featured ? ' featured' : '');
-        b.textContent = item.label;
+        b.className = 'prompt-chip';
+        b.setAttribute('aria-pressed', 'false');
+        var title = document.createElement('strong');
+        title.textContent = item.label;
+        b.appendChild(title);
+        if (item.desc) {
+          var desc = document.createElement('span');
+          desc.textContent = item.desc;
+          b.appendChild(desc);
+        }
         b.setAttribute('data-prompt-idx', String(i));
         chipsWrap.appendChild(b);
       }
@@ -985,6 +1025,12 @@
         var list = INQUIRY_SUGGESTIONS[typeSel.value] || [];
         if (list[idx]) {
           msgBox.value = list[idx].text;
+          // highlight the prompt that was clicked
+          var chips = chipsWrap.querySelectorAll('.prompt-chip');
+          for (var i = 0; i < chips.length; i++) {
+            chips[i].classList.toggle('selected', chips[i] === chip);
+            chips[i].setAttribute('aria-pressed', chips[i] === chip ? 'true' : 'false');
+          }
           msgBox.focus();
           showToast('Prompt inserted into message!');
         }
@@ -1000,6 +1046,44 @@
         msgBox.value = (msgBox.value ? msgBox.value.trim() + '\n\n' : '') + M365_CHECKLIST_TEXT;
         msgBox.focus();
         showToast('8-Point M365 Audit Checklist inserted!');
+      });
+    }
+
+    var accessKey = EMAIL_CONFIG.web3formsAccessKey || '';
+    if (!accessKey || accessKey === 'YOUR_WEB3FORMS_ACCESS_KEY') {
+      // Without a delivery key the form prepares an email instead of sending it, so say so.
+      if (submitBtn) submitBtn.textContent = 'Prepare Email';
+      var note = document.getElementById('contact-delivery-note');
+      if (note) note.textContent = 'Creates a ready-to-send email to hello@jobaeralam.com';
+    }
+
+    var learningBtns = document.querySelectorAll('.js-learning-request');
+    for (var l = 0; l < learningBtns.length; l++) {
+      learningBtns[l].addEventListener('click', function () {
+        var topic = this.getAttribute('data-topic');
+        if (typeSel) {
+          typeSel.value = this.getAttribute('data-inquiry');
+          renderPromptChips();
+        }
+        if (msgBox) {
+          msgBox.value = 'Hello Jobaer,\n\nPlease give me access to your ' + topic + ' learning library.\n\nEmail address to invite:\nWhat I want to learn:';
+        }
+        smoothScrollToElement(form);
+      });
+    }
+
+    var quoteBtns = document.querySelectorAll('.js-service-quote');
+    for (var q = 0; q < quoteBtns.length; q++) {
+      quoteBtns[q].addEventListener('click', function () {
+        var service = this.getAttribute('data-service');
+        if (typeSel) {
+          typeSel.value = 'Freelance / Contract Project';
+          renderPromptChips();
+        }
+        if (msgBox) {
+          msgBox.value = 'Hello Jobaer,\n\nWe would like a quote for: ' + service + '.\n\nEnvironment size:\nTarget timeline:\nKey requirements:';
+        }
+        smoothScrollToElement(form);
       });
     }
 
@@ -1055,6 +1139,14 @@
         return;
       }
 
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        if (feedback) {
+          feedback.className = 'form-feedback error';
+          feedback.textContent = 'Please enter a valid email address, for example name@company.com.';
+        }
+        return;
+      }
+
       var subject = '[' + inqType + '] Inquiry from ' + name + (org ? ' (' + org + ')' : '');
       var fullBody = 'Name: ' + name + '\nEmail: ' + email + '\nOrganization: ' + (org || 'N/A') + '\nInquiry Type: ' + inqType + '\n\nMessage:\n' + message;
 
@@ -1098,6 +1190,7 @@
           }
           form.reset();
           renderPromptChips();
+          if (fallbackBox) fallbackBox.classList.remove('show');
         } else {
           throw new Error('Submission failed');
         }
@@ -1123,95 +1216,24 @@
       });
     }
 
-    function triggerBlobDownload(blob, filename, toastMsg) {
-      var url = URL.createObjectURL(blob);
-      var a = document.createElement('a');
-      a.href = url;
-      a.setAttribute('download', filename);
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-      setTimeout(function () { try { URL.revokeObjectURL(url); } catch (e) {} }, 4000);
-      showToast(toastMsg);
+    var kit = window.RESUME_KIT;
+    if (!kit) return;
+
+    function on(id, fn) {
+      var el = document.getElementById(id);
+      if (el) el.addEventListener('click', fn);
     }
 
-    var printBtn = document.getElementById('resume-print-btn');
-    if (printBtn) {
-      printBtn.addEventListener('click', function () {
-        window.print();
-      });
-    }
-
-    var dlDocBtn = document.getElementById('resume-dl-doc-btn');
-    if (dlDocBtn) {
-      dlDocBtn.addEventListener('click', function () {
-        var area = document.getElementById('printable-resume-area');
-        if (!area) return;
-        var wordHtml = '<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40">' +
-          '<head><meta charset="utf-8"><title>S M Jobaer Alam - USA / Canada / EU Executive Resume</title>' +
-          '<style>body{font-family:Calibri,Arial,sans-serif;color:#0F172A;line-height:1.45;font-size:10.5pt}' +
-          'h2{font-size:18pt;margin:0 0 2pt;color:#0F172A}' +
-          '.ats-sub{font-size:11pt;font-weight:bold;color:#0284C7;margin-bottom:6pt}' +
-          '.ats-contact{font-size:9.5pt;color:#334155;margin-bottom:8pt}' +
-          'h3{font-size:11pt;text-transform:uppercase;border-bottom:1pt solid #CBD5E1;padding-bottom:2pt;margin:12pt 0 6pt;color:#0F172A}' +
-          'p{margin:0 0 6pt;text-align:justify}' +
-          '.ats-skills-grid p{text-align:left;margin:0 0 4pt}' +
-          '.ats-role-head{font-weight:bold;margin-top:6pt}' +
-          '.ats-role-org{font-style:italic;color:#475569;margin-bottom:3pt}' +
-          'ul{margin:2pt 0 8pt;padding-left:16pt}li{margin-bottom:3pt}</style></head>' +
-          '<body>' + area.innerHTML + '</body></html>';
-        triggerBlobDownload(new Blob(['\ufeff', wordHtml], { type: 'application/msword;charset=utf-8' }), 'S_M_Jobaer_Alam_USA_Canada_EU_Executive_Resume.doc', 'Downloading S_M_Jobaer_Alam_USA_Canada_EU_Executive_Resume.doc...');
-      });
-    }
-
-    var dlHtmlBtn = document.getElementById('resume-dl-html-btn');
-    if (dlHtmlBtn) {
-      dlHtmlBtn.addEventListener('click', function () {
-        var area = document.getElementById('printable-resume-area');
-        if (!area) return;
-        var standaloneStyles =
-          '*{box-sizing:border-box}' +
-          'body{font-family:"Segoe UI",Arial,Helvetica,sans-serif;max-width:880px;margin:24px auto;padding:0 22px 44px;color:#0F172A;background:#F8FAFC;line-height:1.52}' +
-          '.print-bar{display:flex;justify-content:space-between;align-items:center;gap:12px;background:#0F172A;color:#F8FAFC;padding:12px 18px;border-radius:10px;margin-bottom:18px;font-size:0.86rem}' +
-          '.print-bar button{background:#0284C7;color:#FFF;border:none;padding:8px 14px;border-radius:8px;font-weight:700;cursor:pointer}' +
-          '.ats-sheet{background:#FFFFFF;padding:34px 38px;border-radius:12px;border:1px solid #CBD5E1;box-shadow:0 8px 24px rgba(15,23,42,0.06)}' +
-          '.ats-header-block{border-bottom:2.5px solid #0F172A;padding-bottom:14px;margin-bottom:16px}' +
-          'h2{margin:0 0 4px;font-size:1.65rem;font-weight:800;letter-spacing:0.02em;color:#0F172A}' +
-          '.ats-sub{color:#0284C7;font-weight:700;font-size:0.95rem;margin-bottom:6px}' +
-          '.ats-contact{font-size:0.81rem;color:#334155;line-height:1.48}' +
-          'h3{margin:18px 0 8px;font-size:0.88rem;font-weight:800;text-transform:uppercase;letter-spacing:0.09em;color:#0F172A;border-bottom:1.5px solid #CBD5E1;padding-bottom:4px;page-break-after:avoid;break-after:avoid}' +
-          'p{margin:0 0 8px;font-size:0.85rem;color:#1E293B;text-align:justify}' +
-          '.ats-skills-grid p{margin:0 0 5px;text-align:left}' +
-          '.ats-list{margin:4px 0 10px;padding-left:18px;font-size:0.84rem;color:#1E293B}' +
-          '.ats-list li{margin-bottom:4px;line-height:1.48;page-break-inside:avoid;break-inside:avoid}' +
-          '.ats-role-block{margin-bottom:14px}' +
-          '.ats-role-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px;font-size:0.9rem;color:#0F172A;page-break-after:avoid;break-after:avoid}' +
-          '.ats-role-head span{font-size:0.81rem;font-weight:700;color:#0284C7}' +
-          '.ats-role-org{font-size:0.83rem;font-weight:700;font-style:italic;color:#475569;margin:1px 0 5px;page-break-after:avoid;break-after:avoid}' +
-          '@media print{@page{size:auto;margin:12mm 14mm}.print-bar{display:none!important}html,body{height:auto!important;background:#FFF;margin:0;padding:0;max-width:100%}.ats-sheet{border:none;box-shadow:none;padding:0}}';
-
-        var docHtml = '<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><title>S M Jobaer Alam - USA, Canada & EU Executive Resume</title>' +
-          '<style>' + standaloneStyles + '</style></head><body>' +
-          '<div class="print-bar"><span><strong>S M Jobaer Alam</strong> — Complete USA, Canada &amp; EU Executive Resume</span><button onclick="window.print()">Print / Save as PDF</button></div>' +
-          area.innerHTML + '</body></html>';
-
-        triggerBlobDownload(new Blob([docHtml], { type: 'text/html;charset=utf-8' }), 'S_M_Jobaer_Alam_USA_Canada_EU_Executive_Resume.html', 'Downloading S_M_Jobaer_Alam_USA_Canada_EU_Executive_Resume.html...');
-      });
-    }
-
-    var dlTxtBtn = document.getElementById('resume-dl-txt-btn');
-    if (dlTxtBtn) {
-      dlTxtBtn.addEventListener('click', function () {
-        triggerBlobDownload(new Blob([DATA.ATS_PLAIN_TEXT_RESUME || ''], { type: 'text/plain;charset=utf-8' }), 'S_M_Jobaer_Alam_USA_Canada_EU_ATS_Resume.txt', 'Downloading S_M_Jobaer_Alam_USA_Canada_EU_ATS_Resume.txt...');
-      });
-    }
-
-    var copyBtn = document.getElementById('resume-copy-btn');
-    if (copyBtn) {
-      copyBtn.addEventListener('click', function () {
-        copyToClipboard(DATA.ATS_PLAIN_TEXT_RESUME || '', 'Complete USA, Canada & EU ATS resume copied to clipboard!');
-      });
-    }
+    on('resume-print-btn', function () { window.print(); });
+    var pdfBtn = document.getElementById('resume-dl-pdf-btn');
+    if (pdfBtn) pdfBtn.addEventListener('click', function (e) {
+      e.preventDefault();
+      kit.downloadPdf(function (name) { showToast('Saved ' + name); });
+    });
+    on('resume-dl-doc-btn', function () { showToast('Downloading ' + kit.downloadWord()); });
+    on('resume-dl-html-btn', function () { showToast('Downloading ' + kit.downloadHtml()); });
+    on('resume-dl-txt-btn', function () { showToast('Downloading ' + kit.downloadText()); });
+    on('resume-copy-btn', function () { copyToClipboard(kit.text(), 'Resume text copied to clipboard!'); });
   }
 
   function initModals() {

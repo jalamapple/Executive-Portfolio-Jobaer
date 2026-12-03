@@ -12,7 +12,12 @@
       outlookWebCompose: 'https://outlook.office.com/mail/deeplink/compose'
     },
 
-    /* Replace with your tokenized SharePoint "Anyone (Can view)" links */
+    /* Learning section. Set SHOW_LEARNING_SECTION to false to hide it.
+       Set LEARNING_ACCESS_OPEN to true once the SharePoint links below open for a
+       visitor who is NOT signed in; until then visitors get "Request Access". */
+    SHOW_LEARNING_SECTION: true,
+    LEARNING_ACCESS_OPEN: false,
+
     SHAREPOINT_LEARNING_LINKS: {
       microsoft365: 'https://jobaeralam.sharepoint.com/sites/LearningHub/Microsoft365',
       cloudArchitecture: 'https://jobaeralam.sharepoint.com/sites/LearningHub/CloudArchitecture',
@@ -35,10 +40,10 @@
           'Reports, Branding & 100k CSV Import: Branded PDF/CSV exports (POs, confirmations, packing slips, invoices, return notes), custom logo/colors/currency/time zone, and all-or-nothing validated CSV imports up to 100,000 rows.',
           'Cross-Platform Deployment: Windows background service installer (auto-restart, nightly backups, firewall rule, admin backup/restore/reset tools), Linux systemd installer, Docker files, and Azure App Service support.'
         ],
-        requirements: 'Windows Server / Windows 10/11 (Service Installer), Linux (systemd), Docker, or Azure App Service',
-        packageInfo: 'Enterprise Release (.zip) • Freeware',
-        usage: 'Windows: Run Inventory-Setup.exe (installs background service & admin tools) | Linux/Cloud: docker compose up -d or deploy to Azure App Service',
-        sha256: 'REPLACE-WITH-REAL-SHA256-FROM-GET-FILEHASH-POWERSHELL',
+        requirements: 'Node.js 22.13+ • Windows 10/11 or Server 2019+ (Service Installer), Linux (systemd), Docker, or Azure App Service',
+        packageInfo: '0.97 MB (.zip) • Freeware',
+        usage: 'Windows: Extract ZIP -> double-click Install.bat (installs background service & admin tools) | Linux/Cloud: docker compose up -d or deploy to Azure App Service',
+        sha256: 'D6C09EC83D0D715ACF1497342B82B3D36365335104050206C5B05208802ADE0E',
         fileName: 'Inventory-Management-by-Jobaer-v1.0.0.zip',
         downloadUrl: 'downloads/Inventory-Management-by-Jobaer-v1.0.0.zip',
         isLiveFile: true
@@ -57,9 +62,9 @@
           'Generates an executive HTML + CSV compliance report ready for ISO 27001 evidence.'
         ],
         requirements: 'Windows 10/11 • PowerShell 7+ • Microsoft Graph Module',
-        packageInfo: '19.43 KB (.zip) • Freeware / MIT',
+        packageInfo: '19.03 KB (.zip) • Freeware / MIT',
         usage: 'Connect-MgGraph -Scopes "Directory.Read.All"; .\\Invoke-M365SecurityAudit.ps1 -ExportHtml',
-        sha256: '99C67488466D814651411A19398B838DC81B213B199A7C2753C3D232F50B4529',
+        sha256: 'A58C4C5088E7B955E910ED70E2C88038468A4A316FCD3E73394995ED067D323D',
         fileName: 'M365-Security-Auditor-v1.2.0.zip',
         downloadUrl: 'downloads/M365-Security-Auditor-v1.2.0.zip',
         isLiveFile: true
@@ -78,9 +83,9 @@
           'Full transcript logging and dry-run (-WhatIf) safety mode.'
         ],
         requirements: 'Windows 10/11 • PowerShell 7+ • Microsoft.Graph & ExchangeOnlineManagement',
-        packageInfo: '940 KB (.zip) • Freeware / MIT',
-        usage: '.\\Invoke-M365Offboarding.ps1 -UserPrincipalName "user@domain.com" -ManagerUPN "mgr@domain.com"',
-        sha256: '7C1D9042A8E5F110B4392C6D8814E70952A3F61B8904C2D7E15A3908B4C6D219',
+        packageInfo: '20.61 KB (.zip) • Freeware / MIT',
+        usage: '.\\Start-M365Lifecycle.ps1 -Action Offboard -UserPrincipalName "user@domain.com" -ManagerUPN "mgr@domain.com" -DelegateToManager -WhatIf',
+        sha256: '54D645E3F16046FE0925EA7441068C6F07AFCE2AB5242F2B159A072F46A0766A',
         fileName: 'M365-Lifecycle-Toolkit-v2.0.1.zip',
         downloadUrl: 'downloads/M365-Lifecycle-Toolkit-v2.0.1.zip',
         isLiveFile: true
@@ -99,9 +104,9 @@
           'Exports color-coded HTML client audit reports for domain hardening proposals.'
         ],
         requirements: 'Windows 10/11 • PowerShell 5.1 or 7+ (No external modules required)',
-        packageInfo: '15.69 KB (.zip) • Freeware',
-        usage: '.\\Test-DomainMailSecurity.ps1 -Domains "jobaeralam.com","contoso.com" -ExportReport',
-        sha256: '3B8F12E9C047A651D9283E4F1059C7A2B6D8E4F1029384756A1B2C3D4E5F6071',
+        packageInfo: '15.86 KB (.zip) • Freeware',
+        usage: '.\\Test-MailAuthDNS.ps1 -Domain "jobaeralam.com","contoso.com" -CheckM365Selectors -ExportHtml -OpenReport',
+        sha256: 'FCB1E3F17353A208E1596CD345CF838E57694381283585EDC430F03B86248CE9',
         fileName: 'DNS-MailAuth-Diagnostic-v1.1.0.zip',
         downloadUrl: 'downloads/DNS-MailAuth-Diagnostic-v1.1.0.zip',
         isLiveFile: true
@@ -120,17 +125,17 @@
           'Generates a clean support bundle ZIP for rapid escalation.'
         ],
         requirements: 'Windows 10 / Windows 11 (x64) • Administrator Privileges Recommended',
-        packageInfo: '24.16 KB (.zip) • Freeware',
+        packageInfo: '24.41 KB (.zip) • Freeware',
         usage: 'Extract ZIP -> Right-click Launch-Toolbox-Admin.bat -> Run as Administrator',
-        sha256: '917FB453451E73C5C786528410AE649F3D5BC6A66D225BE1721E64CC497ED38C',
-        fileName: 'Windows-Endpoint-Network-Health-Toolbox-v1.4.0.zip',
-        downloadUrl: 'downloads/Windows-Endpoint-Network-Health-Toolbox-v1.4.0.zip',
+        sha256: 'ADE8D8697FC6A129CFDE9DD768694A4714D81E84ABDCEB4A40FEBB872C163006',
+        fileName: 'Windows-SysAdmin-Toolbox-v1.4.0.zip',
+        downloadUrl: 'downloads/Windows-SysAdmin-Toolbox-v1.4.0.zip',
         isLiveFile: true
       },
       {
         id: 'mrtg-by-jobaer',
         name: 'MRTG by Jobaer',
-        version: 'v1.0.0',
+        version: 'v2.2.2',
         category: 'network',
         categoryLabel: 'Network Tools',
         shortDesc: 'Streamlined Multi Router Traffic Grapher (MRTG) deployment & monitoring tool for tracking live router, firewall, and switch interface bandwidth utilization.',
@@ -141,9 +146,9 @@
           'Lightweight Windows deployment with automated scheduled polling and clean web dashboard.'
         ],
         requirements: 'Windows 10/11 or Windows Server • SNMP Enabled on Target Network Devices',
-        packageInfo: '4.2 MB (.zip) • Freeware',
-        usage: 'Extract ZIP -> Configure target device IP & SNMP community -> Run Start-MRTGMonitor.bat',
-        sha256: 'REPLACE-WITH-REAL-SHA256-FROM-GET-FILEHASH-POWERSHELL',
+        packageInfo: '2.86 MB (.zip) • Freeware',
+        usage: 'Extract ZIP -> Run MRTG-By-Jobaer.exe (or Start-MRTG-LAN.cmd for LAN access) -> Open http://127.0.0.1:18976',
+        sha256: '908F7BE40D42F67ADAAE94BE6A9272FA7905F75871230E14665D3FEBE3F1C4BD',
         fileName: 'MRTG-by-Jobaer-v1.0.0.zip',
         downloadUrl: 'downloads/MRTG-by-Jobaer-v1.0.0.zip',
         isLiveFile: true
@@ -151,20 +156,20 @@
       {
         id: 'speed-monitoring-du-by-jobaer',
         name: 'Speed Monitoring DU by Jobaer',
-        version: 'v1.0.0',
+        version: 'v1.2',
         category: 'network',
         categoryLabel: 'Network Tools',
-        shortDesc: 'Compact, always-visible Windows taskbar utility displaying real-time Download (D) and Upload (U) internet speed with minimal CPU and memory usage.',
+        shortDesc: 'Compact, always-visible Windows taskbar utility displaying real-time Download (D) and Upload (U) internet speed with a compact, unobtrusive design.',
         fullDesc: 'A lightweight Windows desktop network meter engineered for IT professionals, remote workers, and power users who want instant visibility into live download/upload throughput directly on their taskbar without bloatware or telemetry.',
         features: [
           'Real-time Download (D) and Upload (U) speed readout in B/s, KB/s, and MB/s with automatic unit scaling.',
-          'Ultra-lightweight footprint (< 10 MB RAM, near-zero CPU) with automatic active network adapter detection.',
+          'Compact taskbar overlay with automatic active network adapter detection.',
           'Clean dark-mode taskbar widget with optional startup launch and session data usage tracking.'
         ],
-        requirements: 'Windows 10 / Windows 11 (x64)',
-        packageInfo: '2.1 MB (.zip) • Freeware',
-        usage: 'Extract ZIP -> Run Speed-Monitoring-DU-by-Jobaer.exe -> Pin or dock to Windows Taskbar',
-        sha256: 'REPLACE-WITH-REAL-SHA256-FROM-GET-FILEHASH-POWERSHELL',
+        requirements: 'Windows 10 / Windows 11 • .NET Framework 4.x (builds from included C# source)',
+        packageInfo: '37.28 KB (.zip) • Freeware',
+        usage: 'Extract ZIP -> Double-click BUILD_AND_RUN.bat to compile and launch -> Afterwards open "DU by Jobaer.exe"',
+        sha256: '6B3B3898561BC1DAAF05E6A826BFE47777DC205BBCFBE8F5A44B637613BC4F33',
         fileName: 'Speed-Monitoring-DU-by-Jobaer-v1.0.0.zip',
         downloadUrl: 'downloads/Speed-Monitoring-DU-by-Jobaer-v1.0.0.zip',
         isLiveFile: true
@@ -221,45 +226,104 @@
     INQUIRY_SUGGESTIONS: {
       'USA / Canada / EU Remote Job Opportunity': [
         {
-          label: 'Senior M365 / Azure / Security Role (USA/Canada/EU Remote)',
-          featured: true,
-          text: 'Hello Jobaer,\n\nWe reviewed your portfolio and USA/Canada/EU resume and would like to discuss a Remote Senior Microsoft 365 / Azure Architect / Security role with our team. Are you available this week for a 30-minute introductory interview during US Eastern/Pacific or EU CET business hours?'
+          label: 'Remote Interview Request',
+          desc: 'Invite me to a first interview for a remote role',
+          text: 'Hello Jobaer,\n\nWe would like to invite you to an introductory interview for a remote role.\n\nJob title:\nCompany and time zone:\nEmployment type (employee / contractor):\nPreferred interview times:'
         },
         {
-          label: 'Cloud & Identity Architect Interview',
-          text: 'Hello Jobaer,\n\nYour background with Entra ID, Conditional Access, PIM, Azure Solutions Architecture, and 37-branch infrastructure aligns closely with an open Cloud & Identity Architect role we are hiring for. Please share your availability for a technical discussion.'
+          label: 'Microsoft 365 / Security Engineer',
+          desc: 'Administration, identity and security operations',
+          text: 'Hello Jobaer,\n\nWe are hiring a remote Microsoft 365 / Security Engineer (Entra ID, Intune, Defender XDR, Sentinel) and your background looks relevant.\n\nKey responsibilities:\nRequired working hours:\nSalary or rate range:\n\nPlease share your availability for a call.'
+        },
+        {
+          label: 'Azure / Cloud Architect',
+          desc: 'Azure architecture and hybrid infrastructure',
+          text: 'Hello Jobaer,\n\nWe have a remote Azure / Cloud Architect opening covering landing zones, hybrid identity, networking and disaster recovery.\n\nProject or team overview:\nSalary or rate range:\nExpected start date:\n\nCan we arrange a technical discussion?'
         }
       ],
       'USA / Canada / EU On-Premises / Relocation Role': [
         {
-          label: 'USA / Canada / EU On-Premises Infrastructure / Security Role',
-          featured: true,
-          text: 'Hello Jobaer,\n\nWe are recruiting for an on-premises Senior Cloud & Security Architect role and would like to discuss role scope, timeline, and relocation/sponsorship logistics with you.'
+          label: 'On-Site Role with Relocation',
+          desc: 'Relocation and visa sponsorship discussion',
+          text: 'Hello Jobaer,\n\nWe are recruiting for an on-site role and would like to discuss relocation.\n\nJob title:\nCountry and city:\nVisa sponsorship offered (yes / no):\nRelocation support:\nTarget start date:'
+        },
+        {
+          label: 'Infrastructure / Systems Lead',
+          desc: 'Servers, networks and multi-site operations',
+          text: 'Hello Jobaer,\n\nWe need an on-site Infrastructure / Systems Lead for Windows Server, virtualization, networking and Microsoft 365.\n\nLocation:\nNumber of sites and users:\nSalary range:\n\nPlease let us know your interest and availability.'
+        },
+        {
+          label: 'Security / Compliance Role',
+          desc: 'Zero Trust, ISO 27001 and Microsoft security',
+          text: 'Hello Jobaer,\n\nWe have an on-site security role focused on Zero Trust, Microsoft Defender and Sentinel, and ISO 27001 / 27701 compliance.\n\nLocation:\nSalary range:\nSponsorship and relocation terms:\n\nCan we schedule a conversation?'
         }
       ],
       'Freelance / Contract Project': [
         {
-          label: 'M365 Tenant Migration / Hardening',
-          featured: true,
-          text: 'Hello Jobaer,\n\nWe need an experienced Microsoft 365 Enterprise Administrator & Security specialist for a fixed-scope project involving tenant hardening (Conditional Access, MFA, Defender XDR, SPF/DKIM/DMARC). Let us know your availability for a quick scoping call.'
+          label: 'Fixed-Price Project',
+          desc: 'Defined scope, deliverables and deadline',
+          text: 'Hello Jobaer,\n\nWe have a fixed-price project and would like a quote.\n\nScope:\nDeliverables:\nNumber of users / devices:\nDeadline:\nBudget range:'
         },
         {
-          label: 'Upwork / Fiverr Milestone Contract',
-          text: 'Hello Jobaer,\n\nWe would like to engage you on a milestone contract (direct or via Upwork/Fiverr) for Microsoft 365 & Azure infrastructure architecture. Please share your next available start date.'
+          label: 'Hourly / Monthly Contract',
+          desc: 'Ongoing support or extra engineering capacity',
+          text: 'Hello Jobaer,\n\nWe are looking for a contractor for ongoing Microsoft 365 and Azure work.\n\nHours per week:\nContract length:\nTime zone:\nRate range:\nStart date:'
+        },
+        {
+          label: 'Upwork / Fiverr Milestone',
+          desc: 'Hire through a freelance platform',
+          text: 'Hello Jobaer,\n\nWe would like to hire you on a milestone contract through a freelance platform.\n\nPlatform:\nJob post link:\nFirst milestone:\nBudget:\n\nPlease confirm your next available start date.'
         }
       ],
-      'Microsoft 365, Cloud & Security Consulting': [
+      'Microsoft 365 & Security Consulting': [
         {
-          label: 'Zero Trust, ISO 27001 & 27701 Readiness Audit',
-          featured: true,
-          text: 'Hello Jobaer,\n\nWe are preparing for an ISO 27001 / 27701 / Zero Trust security review across our Microsoft 365 and Azure environment and would like to schedule an architecture assessment.'
+          label: 'Tenant Security Assessment',
+          desc: 'Review Entra ID, MFA, admin roles and mail security',
+          text: 'Hello Jobaer,\n\nWe would like a security assessment of our Microsoft 365 tenant, including Conditional Access, MFA, admin roles and email protection.\n\nNumber of users:\nLicense type:\nMain concerns:'
+        },
+        {
+          label: 'Tenant / Mailbox Migration',
+          desc: 'Move mail, files and Teams with a planned cutover',
+          text: 'Hello Jobaer,\n\nWe are planning a Microsoft 365 migration.\n\nCurrent platform:\nNumber of mailboxes:\nSharePoint / OneDrive data size:\nTarget cutover date:'
+        },
+        {
+          label: 'Email Security (SPF, DKIM, DMARC)',
+          desc: 'Stop spoofing and improve mail delivery',
+          text: 'Hello Jobaer,\n\nWe need help securing our email domains with SPF, DKIM and DMARC and Defender for Office 365.\n\nNumber of domains:\nCurrent DMARC policy:\nCurrent delivery or spoofing problems:'
+        }
+      ],
+      'Cloud & Security Consulting': [
+        {
+          label: 'Azure Architecture Review',
+          desc: 'Landing zone, network, identity and backup check',
+          text: 'Hello Jobaer,\n\nWe would like a review of our Azure environment covering architecture, networking, identity security and backup / disaster recovery.\n\nNumber of subscriptions:\nMain workloads:\nKnown issues:'
+        },
+        {
+          label: 'Cloud Migration Planning',
+          desc: 'Plan the move of servers and applications',
+          text: 'Hello Jobaer,\n\nWe are planning a cloud migration and need help with design, security controls and cutover.\n\nCurrent environment:\nServers / applications to move:\nTarget timeline:'
+        },
+        {
+          label: 'Cloud Cost Optimization',
+          desc: 'Reduce Azure or AWS spending safely',
+          text: 'Hello Jobaer,\n\nWe want to reduce our cloud costs without affecting performance or security.\n\nCloud platform (Azure / AWS):\nApproximate monthly spend:\nBiggest cost areas:'
         }
       ],
       'Custom Tool / PowerShell Automation': [
         {
-          label: 'Custom PowerShell / Graph Automation Tool',
-          featured: true,
-          text: 'Hello Jobaer,\n\nWe tested your free utilities on jobaeralam.com and would like to commission a custom PowerShell / Microsoft Graph automation script tailored to our tenant.'
+          label: 'User Onboarding / Offboarding',
+          desc: 'Automate accounts, licenses and access',
+          text: 'Hello Jobaer,\n\nWe want to automate user onboarding and offboarding with PowerShell and Microsoft Graph.\n\nUsers per month:\nSystems involved:\nCurrent manual steps:'
+        },
+        {
+          label: 'Reports and Audit Scripts',
+          desc: 'Scheduled reports for licenses, security and compliance',
+          text: 'Hello Jobaer,\n\nWe need automated reports from our Microsoft 365 environment.\n\nData required:\nFrequency:\nOutput format (HTML / CSV / email):'
+        },
+        {
+          label: 'Customize a Free Tool',
+          desc: 'Adapt one of your utilities to our environment',
+          text: 'Hello Jobaer,\n\nWe tried one of your free tools and would like a customized version.\n\nTool name:\nChanges needed:\nTarget timeline:'
         }
       ]
     },
@@ -274,110 +338,6 @@
       '6. Exchange Online Mail Security (SPF Hardfail, 2048-bit DKIM, DMARC p=reject)',
       '7. Microsoft Purview Sensitivity Labels & Data Loss Prevention (DLP)',
       '8. ISO 27001 / 27701 Audit Evidence & PowerShell Automation Scripts'
-    ].join('\n'),
-
-    /* =====================================================================
-       COMPLETE USA, Canada & EU ATS-OPTIMIZED PLAIN-TEXT RESUME (.txt & Clipboard)
-       ===================================================================== */
-    ATS_PLAIN_TEXT_RESUME: [
-      'S M JOBAER ALAM',
-      'Microsoft 365 Enterprise Administrator Expert | Azure Solutions Architect Expert | Microsoft Security Specialist',
-      'Location: Dhaka, Bangladesh (UTC+6) | Availability: USA, Canada & EU Roles (Remote / Hybrid / On-Premises / Relocation) & Global Freelancing (Upwork, Fiverr Pro, Toptal, Direct)',
-      'Portfolio: https://www.jobaeralam.com | LinkedIn: https://www.linkedin.com/in/smjobaeralam',
-      'Email: hello@jobaeralam.com | sm.jobaeralam@gmail.com | Phone / WhatsApp: +880 1712 695028 | ',
-      '',
-      '================================================================================',
-      'EXECUTIVE PROFILE & VALUE PROPOSITION',
-      '================================================================================',
-      'Results-driven Microsoft 365 Enterprise Administrator Expert, Azure Solutions Architect Expert, and Microsoft Security Specialist with 16+ years of progressive hands-on experience architecting, administering, migrating, and securing enterprise IT environments across multinational and multi-site operations (37+ branch locations). Deep technical mastery spans Microsoft 365 tenant governance, Microsoft Entra ID (Azure AD), Exchange Online, SharePoint Online, Teams, OneDrive, Azure infrastructure, Azure Firewall, Windows Server, Active Directory, enterprise networking, and security operations.',
-      'Proven expertise in Zero Trust identity, Conditional Access, phishing-resistant MFA, Privileged Identity Management (PIM), Microsoft Defender XDR, Microsoft Sentinel SIEM, Microsoft Intune MDM, Microsoft Purview DLP, FortiGate NGFW, ISO/IEC 27001:2022 & 27701 compliance controls, backup and disaster recovery, and PowerShell / Microsoft Graph automation.',
-      'Available for USA, Canada & EUropean Union Full-Time Roles (Remote, Hybrid, or On-Premises / Relocation — US W-2, Corp-to-Corp, EU B2B / Blue Card Sponsorship) as well as fixed-scope consulting and fractional retainers via Upwork, Fiverr Pro, Toptal, and direct B2B agreements with daily overlap across US Eastern (ET), US Pacific (PT), UK (GMT/BST), and EU (CET/CEST) business hours.',
-      '',
-      '================================================================================',
-      'SIGNATURE ENTERPRISE IMPACT & CONSULTING HIGHLIGHTS',
-      '================================================================================',
-      '- Zero Trust Identity & SecOps Transformation: Eliminated standing Global Administrator privileges via Entra ID PIM Just-in-Time access, enforced Conditional Access + phishing-resistant MFA, and integrated Defender XDR with Microsoft Sentinel SIEM.',
-      '- 37-Branch Multi-Site Infrastructure Scale: Engineered and sustained 99.9% uptime across 37 nationwide telecom branches with redundant FortiGate IPsec VPNs, Active Directory replication, virtualization clusters, and centralized NOC operations.',
-      '- PowerShell Automation & Security Tooling Author: Developed and published enterprise utilities (M365 ESPA By Jobaer, M365 Lifecycle Toolkit, DNS MailAuth Diagnostic, Windows Endpoint & Network Health Toolbox) cutting onboarding/offboarding and ISO 27001 audit prep time by 65%+.',
-      '- ISO/IEC 27001, 27701 & Mail Security Governance: Implemented Intune device compliance, BitLocker recovery key escrow, Microsoft Purview DLP policies, and strict SPF/DKIM/DMARC alignment across multi-domain corporate environments.',
-      '',
-      '================================================================================',
-      'CORE TECHNICAL SKILLS & ARCHITECTURE DOMAINS',
-      '================================================================================',
-      '- Microsoft 365 & Collaboration (MS-102): Microsoft 365 Enterprise Tenant Administration; Exchange Online (Mailboxes, Mail Flow, Hybrid & Cross-Tenant Migrations, SPF, 2048-bit DKIM, DMARC); SharePoint Online Architecture; Microsoft Teams Governance; OneDrive KFM; Enterprise Licensing.',
-      '- Identity & Zero Trust Access (SC-300): Microsoft Entra ID (Azure AD); User & Group Lifecycle; Phishing-Resistant MFA (FIDO2, Windows Hello for Business, Authenticator); Conditional Access; Privileged Identity Management (PIM); Access Reviews; Break-Glass Governance; Active Directory DS; GPO.',
-      '- Azure & Multi-Cloud Engineering (AZ-305 / AZ-104): Azure Landing Zones & Hub-Spoke VNets; Azure Virtual Machines; Azure Firewall; Private Endpoints & Private DNS; Azure Backup & Site Recovery (DR); Azure App Services (CI/CD); Cloud Migrations; AWS Solutions Architecture & FinOps Cost Control.',
-      '- Cybersecurity & Compliance (SC-100 / SC-200): Microsoft Defender XDR; Defender for Endpoint; Defender for Cloud; Microsoft Sentinel SIEM & KQL Threat Hunting; Vulnerability Management; BitLocker Encryption; Microsoft Intune MDM/Autopilot; Microsoft Purview DLP (Classification, Encryption, Retention); ISO/IEC 27001 Controls; 27701 Safeguards; Security Audits & Incident Response.',
-      '- Windows & Virtualization (AZ-800 / AZ-801): Windows Server (2016-2025); Hybrid Infrastructure (Entra Connect); DNS; DHCP; Hyper-V; VMware vSphere; Server Migrations & Upgrades.',
-      '- Networking & Communications: FortiGate NGFW; Azure Firewall; Site-to-Site IPsec & Client VPNs; Multi-Branch LAN/WAN; VLANs; Routers; Layer 2/3 Managed Switches; Wi-Fi; IP PABX; IP Phones & VoIP.',
-      '- Automation & ITIL Operations: PowerShell; Microsoft Graph API; Exchange Online PowerShell; Bash; Zero-Touch Onboarding/Offboarding Automation; Reporting; ITIL Service Desk; Incident, Problem & Change Management; Vendor SLAs; SOPs & Technical Documentation.',
-      '',
-      '================================================================================',
-      'PROFESSIONAL EXPERIENCE',
-      '================================================================================',
-      '1. Project Manager (Consultant) — IT Systems Administration, Microsoft 365, Azure & Security',
-      '   Comba Telecom Limited, Hong Kong (Remote / Regional Enterprise Operations) | Jun 2023 – Present',
-      '   * Administer Microsoft 365 and Entra ID, including users, licenses, groups, Conditional Access, MFA, and PIM.',
-      '   * Manage Exchange Online mailboxes, mail-flow rules, and mail security; maintain SPF, DKIM, and DMARC DNS records.',
-      '   * Design and maintain SharePoint, Teams, and OneDrive structures, sharing models, and permissions.',
-      '   * Manage Azure resources and virtual machines, backup and recovery, cloud migrations, and Azure/AWS cost control.',
-      '   * Administer multi-site networks, firewalls, and VPNs using FortiGate and Azure Firewall, including site-to-site and client VPN, LAN, WAN, and Wi-Fi.',
-      '   * Manage endpoint security, patching, and device management with Intune, BitLocker, and Defender for Endpoint; perform vulnerability management.',
-      '   * Investigate security alerts using Defender XDR, Defender for Cloud, and Microsoft Sentinel; lead incident response.',
-      '   * Support ISO 27001 & 27701 controls through access reviews, risk registers, asset inventories, policy documentation, and audit evidence; apply Purview DLP, classification, encryption, and retention controls.',
-      '   * Automate onboarding, offboarding, licensing, and reporting with PowerShell, Microsoft Graph, and Exchange Online modules; administer Windows servers, Active Directory, DNS, and DHCP.',
-      '   * Own IT service-desk delivery using ITIL practices and KPIs; resolve issues end to end, address recurring root causes, maintain assets/licenses/vendor SLAs, document SOPs, train users, and support IT projects and new-site onboarding.',
-      '',
-      '2. IT Manager',
-      '   MobiTeam Bangladesh Ltd., Dhaka | Mar 2018 – May 2023',
-      '   * Managed servers, networks, firewalls, internet links, cloud services, databases, websites, email, and business applications.',
-      '   * Administered domains, hosting, DNS, official email accounts, and administrative access; managed documented user-account provisioning, changes, suspension, and handover.',
-      '   * Enforced password, access-control, backup, data-protection, and acceptable-use policies aligned with ISO 27001.',
-      '   * Maintained backup, disaster-recovery, and business-continuity plans; responded to security incidents.',
-      '   * Supported and integrated ERP, CRM, HR, and Accounts systems; maintained IT asset, license, warranty, and renewal records and reviewed supplier quotations and contracts.',
-      '',
-      '3. Senior System Administrator',
-      '   Orasinvest Bangladesh Ltd., Dhaka (37 Nationwide Telecom Branch Locations) | Mar 2012 – May 2018',
-      '   * Administered IT infrastructure across 37 branch locations nationwide for a multinational telecommunications company.',
-      '   * Managed Windows Server, Linux, Active Directory, DNS, DHCP, and Group Policy; operated Hyper-V and VMware environments.',
-      '   * Administered Microsoft 365, Exchange, and corporate email; configured firewalls, switches, routers, VPNs, and branch WAN links.',
-      '   * Managed IP PABX and IP handsets across branch locations; troubleshot multi-site connectivity.',
-      '   * Handled ITIL incident, problem, and change management; managed endpoint protection, patching, access controls, and disaster-recovery testing.',
-      '   * Automated routine administration with PowerShell and Bash; performed server migrations and upgrades; maintained asset inventories, licenses, and documentation; coordinated vendors/ISPs and trained junior staff.',
-      '',
-      '4. IT Support Engineer',
-      '   Computer Recherche Center (Aug 2011 – Mar 2012) and RNKASS Ltd. (Apr 2010 – Jul 2011), Dhaka',
-      '   * Installed and supported LAN, Wi-Fi, VLAN-enabled managed switches, VPN routers, and security gateways.',
-      '   * Installed PABX and IP phone systems, IP cameras, NVR, attendance and access-control systems, and file/print servers.',
-      '',
-      '================================================================================',
-      'CERTIFICATIONS & MICROSOFT EXAM-ALIGNED ARCHITECTURE DOMAINS',
-      '================================================================================',
-      '- Microsoft 365 Certified: Cybersecurity Architect Expert (SC-300, SC-200, SC-100) — 2026',
-      '- Microsoft 365 Certified: Enterprise Administrator Expert (MS-102) — 2026',
-      '- AWS Certified Solutions Architect — 2026',
-      '- Microsoft Certified: Azure Solutions Architect Expert (AZ-305) — 2025',
-      '- Microsoft Certified: Azure Administrator Associate (AZ-104) — 2025',
-      '- Microsoft Certified: Windows Server Hybrid Administrator Associate (AZ-800, AZ-801) — 2025',
-      '- MCSE: Exchange Server 2016; Windows Server 2016 Administrator Associate; MCP — 2017–2018',
-      'Microsoft Exam-Aligned Knowledge Areas: SC-100, SC-200, SC-300, MS-102, AZ-305, AZ-104, AZ-800, AZ-801, 345, 742, 741, 740.',
-      '',
-      '================================================================================',
-      'SPECIALIZED TRAINING & ACADEMIC EDUCATION',
-      '================================================================================',
-      '- Microsoft Security & Zero Trust Training (2026) — AT Computer, Dhaka (Cybersecurity Architect, Security Operations Analyst, Cybersecurity Analyst).',
-      '- Cisco Certified Network Associate (CCNA) Training (90 Hours) — CSL IT, Dhaka (2016–2017).',
-      '- Oracle Database Management Training (90 Hours) — New Horizons, Dhaka (2016–2017).',
-      '- Bachelor of Science (BSc) in Computer Science — University of South Asia, Dhaka, Bangladesh.',
-      '- Diploma in Engineering, Computer Science & Engineering — Patuakhali Polytechnic Institute, Patuakhali, Barishal, Bangladesh.',
-      '',
-      '================================================================================',
-      'LANGUAGES (CEFR), USA/Canada/EU WORK READINESS & PUBLISHED TOOLS',
-      '================================================================================',
-      '- Languages (CEFR Standard): Bangla (Native); English (C1 Proficient — Listening, Reading, Speaking, and Writing); Hindi (B1 Listening/Speaking, A2 Reading/Writing).',
-      '- USA, Canada EU & Global Remote Readiness: Dedicated executive home workspace with redundant fiber broadband and continuous UPS/IPS backup power; daily overlap across US Eastern (ET), US Pacific (PT), UK (GMT/BST), and EU (CET/CEST) business hours, plus readiness for USA/Canada/EU relocation and onsite engagements.',
-      '- Open-Source & Freeware Tools (www.jobaeralam.com): M365 ESPA By Jobaer, M365 User Onboarding & Offboarding Toolkit, DNS/SPF/DKIM/DMARC Diagnostic Utility, Windows Endpoint & Network Health Toolbox, Inventory Management by Jobaer, MRTG by Jobaer.',
-      '- References available upon request.'
     ].join('\n')
   };
 })();

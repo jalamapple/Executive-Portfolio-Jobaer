@@ -1,11 +1,8 @@
 {
+  "trailingSlash": "never",
   "routes": [
     {
       "route": "/resume",
-      "rewrite": "/resume.html"
-    },
-    {
-      "route": "/resume/",
       "rewrite": "/resume.html"
     }
   ],
@@ -17,8 +14,13 @@
       "/js/*",
       "/images/*",
       "/downloads/*",
-      "/*.{ico,png,jpg,jpeg,webp,svg,css,js,zip,pdf,mp4,json,txt}"
+      "/*.{ico,png,jpg,jpeg,webp,svg,css,js,zip,pdf,mp4,json,txt,xml}"
     ]
+  },
+  "globalHeaders": {
+    "X-Content-Type-Options": "nosniff",
+    "X-Frame-Options": "SAMEORIGIN",
+    "Referrer-Policy": "strict-origin-when-cross-origin"
   },
   "mimeTypes": {
     ".css": "text/css",
